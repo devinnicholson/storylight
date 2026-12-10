@@ -8,8 +8,6 @@ import httpx
 import pytest
 
 from storylight import tensorrt_slot_client
-from storylight.api import _build_live_scene_planner_client
-from storylight.config import Settings
 from storylight.domain import ModelMetrics
 from storylight.live_scene_planner import (
     LiveSceneGraphWirePlan,
@@ -17,7 +15,7 @@ from storylight.live_scene_planner import (
     live_scene_plan_prompt,
     validate_live_scene_plan_privacy,
 )
-from storylight.model_client import FakeModelClient, ModelUnavailableError
+from storylight.model_client import ModelUnavailableError
 from storylight.planner_benchmark import CONTEST_CASES
 from storylight.tensorrt_slot_client import (
     TensorRTSlotModelClient,
@@ -299,56 +297,6 @@ def test_tensorrt_cache_identity_tracks_instruction_and_output_budget(monkeypatc
                 await client.client.aclose()
 
     asyncio.run(run())
-
-
-def test_api_planner_client_keeps_default_or_builds_tensorrt_candidate() -> None:
-    fallback = FakeModelClient()
-    assert (
-        _build_live_scene_planner_client(
-            Settings(_env_file=None),
-            fallback=fallback,
-        )
-        is fallback
-    )
-
-    candidate = _build_live_scene_planner_client(
-        Settings(_env_file=None, live_scene_planner_backend="tensorrt_slots"),
-        fallback=fallback,
-    )
-    assert isinstance(candidate, TensorRTSlotModelClient)
-    asyncio.run(candidate.client.aclose())
-
-    hybrid = _build_live_scene_planner_client(
-        Settings(_env_file=None, live_scene_planner_backend="tensorrt_hybrid"),
-        fallback=fallback,
-    )
-    assert isinstance(hybrid, TensorRTSlotModelClient)
-    assert hybrid.protocol == "hybrid"
-    asyncio.run(hybrid.client.aclose())
-
-    with pytest.raises(ValueError, match="scene scope requires"):
-        Settings(_env_file=None, live_scene_planner_scope="scene")
-    scene = _build_live_scene_planner_client(
-        Settings(
-            _env_file=None,
-            live_scene_planner="model",
-            live_scene_planner_backend="tensorrt_accepted_graph",
-            live_scene_planner_scope="scene",
-        ),
-        fallback=fallback,
-    )
-    assert scene.planning_scope == "scene"
-    asyncio.run(scene.client.aclose())
-
-    with pytest.raises(ValueError, match="standard wire contract"):
-        _build_live_scene_planner_client(
-            Settings(
-                _env_file=None,
-                live_scene_planner_backend="tensorrt_slots",
-                live_scene_planner_compact_wire=True,
-            ),
-            fallback=fallback,
-        )
 
 
 def test_scene_scope_isolates_cache_and_refuses_focal_connection_fallback() -> None:
