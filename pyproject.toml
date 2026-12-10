@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storylight"
+version = "0.2.0"
+description = "Local Gemma scene planning for NVIDIA Jetson"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["httpx>=0.28,<1", "pydantic>=2.10,<3", "pydantic-settings>=2.7,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+storylight = "storylight.demo:main"
+storylight-benchmark = "storylight.planner_benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
