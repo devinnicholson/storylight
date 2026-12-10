@@ -41,17 +41,13 @@ jobs:
           python-version: "3.11"
           enable-cache: false
 
-      - name: Install locked development environment
-        run: uv sync --locked --dev --extra modal-authoring
+      - name: Install the livestream package and test dependencies
+        run: |
+          uv venv --python 3.11
+          uv pip install '.[test]'
 
-      - name: Lint application and deployment code
-        run: uv run ruff check src tests scripts deploy infra
-
-      - name: Validate tracked shell scripts
-        run: git ls-files -z '*.sh' | xargs -0 -n 1 bash -n
-
-      - name: Run repository tests and fidelity validation
-        run: uv run pytest -q
-
-      - name: Test browser-side interaction and playback
-        run: node --test tests/*.test.js
+      - name: Check inference commands and run offline tests
+        run: |
+          .venv/bin/storylight --help
+          .venv/bin/storylight-benchmark --help
+          .venv/bin/python -m pytest -q

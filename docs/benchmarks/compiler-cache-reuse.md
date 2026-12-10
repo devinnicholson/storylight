@@ -34,4 +34,4 @@ The same-seed restart retained exact output parity and removed most of the compi
 
 The next implementation should record a cache manifest beside every built artifact, including software revisions, GPU capability, shape bounds, hash seed, and hashes for the captured wrapper. CI can reject an artifact when any field changes. A repeated cross-node study should then separate filesystem persistence from driver-level and GPU-level warm state, with multiple restarts for a latency distribution.
 
-Evidence: [`research/results.json`](../../research/results.json), [`restart results`](../../experiments/scene-compiler-restart-2026-09-09/RESULTS.md), and [`generated-order analysis`](../../experiments/scene-compiler-restart-2026-09-09/GENERATED-ORDER.md).
+Evidence: [numeric results](../../research/gemma4/results.json), [`restart results`](https://github.com/devinnicholson/storylight/blob/c3c9592c1b0536e987e5735a3e9e59ccf51f1911/experiments/scene-compiler-restart-2026-09-09/RESULTS.md), and [`generated-order analysis`](https://github.com/devinnicholson/storylight/blob/c3c9592c1b0536e987e5735a3e9e59ccf51f1911/experiments/scene-compiler-restart-2026-09-09/GENERATED-ORDER.md).
