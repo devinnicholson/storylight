@@ -34,4 +34,4 @@ Compiling the repetitive decode step gave the speedup; preserving the reference 
 
 The next run should randomize arm order and add repetitions. Fresh descriptions need a wider prompt-length distribution and longer continuations. Device work should then measure compilation time, peak memory, grammar support, and steady-state latency on the Jetson target. The preparation cost must be amortized over a known request volume before this path belongs in a live service.
 
-Evidence: [`research/results.json`](../../research/results.json) and [`cache confirmation`](../../experiments/scene-cache-confirmation-2026-09-09/RESULTS.md). Design notes: [`CACHE-BRIDGE.md`](../../experiments/scene-adapter-v5-2026-09-09/CACHE-BRIDGE.md).
+Evidence: [numeric results](../../research/gemma4/results.json) and [`cache confirmation`](https://github.com/devinnicholson/storylight/blob/c3c9592c1b0536e987e5735a3e9e59ccf51f1911/experiments/scene-cache-confirmation-2026-09-09/RESULTS.md). Design notes: [`CACHE-BRIDGE.md`](https://github.com/devinnicholson/storylight/blob/c3c9592c1b0536e987e5735a3e9e59ccf51f1911/experiments/scene-adapter-v5-2026-09-09/CACHE-BRIDGE.md).

@@ -33,4 +33,4 @@ Small adapters can move exact extraction substantially, though positive accuracy
 
 Quantized export and Jetson execution are separate engineering problems. The next device study needs the selected checkpoint, grammar support, peak-memory telemetry, and exact output comparison against the L4 reference. A faster or smaller runtime cannot compensate for a failed refusal gate.
 
-Evidence: [`research/results.json`](../../research/results.json), [`V5 results`](../../experiments/scene-adapter-v5-2026-09-09/RESULTS.md), and [`training protocol`](../../experiments/scene-adapter-v5-2026-09-09/TRAINING.md).
+Evidence: [numeric results](../../research/gemma4/results.json), [`V5 results`](https://github.com/devinnicholson/storylight/blob/c3c9592c1b0536e987e5735a3e9e59ccf51f1911/experiments/scene-adapter-v5-2026-09-09/RESULTS.md), and [`training protocol`](https://github.com/devinnicholson/storylight/blob/c3c9592c1b0536e987e5735a3e9e59ccf51f1911/experiments/scene-adapter-v5-2026-09-09/TRAINING.md).
